@@ -81,13 +81,21 @@
 }{
     \end{adjustwidth}
 }
+% The date column sizes itself to the date's natural width, so a long date
+% grows leftwards (taking room from the title column) instead of wrapping.
+% paracol insets every column by the surrounding list's margins, so that inset
+% (\textwidth - \linewidth) is added to the measured width.
+\newlength{\datecolwidth}
 \newenvironment{twocolentry}[2][]{
     \onecolentry
     \def\secondColumn{#2}
-    \setcolumnwidth{\fill, 5.2cm}
+    \settowidth{\datecolwidth}{\ignorespaces\secondColumn\unskip}
+    \addtolength{\datecolwidth}{\textwidth}
+    \addtolength{\datecolwidth}{-\linewidth}
+    \setcolumnwidth{\fill, \datecolwidth}
     \begin{paracol}{2}
 }{
-    \switchcolumn \raggedleft \secondColumn
+    \switchcolumn \raggedleft \mbox{\ignorespaces\secondColumn\unskip}
     \end{paracol}
     \endonecolentry
 }
