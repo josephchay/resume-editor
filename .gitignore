@@ -1,0 +1,9 @@
+*.synctex.gz
+
+build/
+.venv/
+
+*.log
+*.aux
+*.bbl
+*.blg

@@ -1,0 +1,234 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% =========================================================
+% PACKAGES
+% =========================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage[
+    a4paper,
+    top=23mm,
+    bottom=22mm,
+    left=22mm,
+    right=22mm
+]{geometry}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+% =========================================================
+% DOCUMENT CONFIGURATION
+% =========================================================
+
+\definecolor{textcolor}{HTML}{222222}
+\definecolor{secondary}{HTML}{444444}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=textcolor,
+    linkcolor=textcolor,
+    pdfborder={0 0 0}
+}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\setstretch{1.2}
+
+\pagestyle{empty}
+
+% =========================================================
+% SENDER INFORMATION
+% =========================================================
+
+\newcommand{\sendername}{Ibrahim Otter}
+\newcommand{\senderrole}{Warehouse Assistant}
+
+\newcommand{\senderaddress}{Estuary Drive 12}
+\newcommand{\sendercity}{22850 Riverside}
+\newcommand{\senderphone}{1 23 456 789}
+\newcommand{\senderemail}{please@otter.me}
+
+% =========================================================
+% DATE CONFIGURATION
+% =========================================================
+
+\newcommand{\letterdate}{\today}
+
+% =========================================================
+% RECIPIENT INFORMATION
+% =========================================================
+
+\newcommand{\recipient}[1]{%
+    \gdef\recipientdetails{#1}%
+}
+
+\newcommand{\recipientdetails}{}
+
+% =========================================================
+% APPLICATION TITLE
+% =========================================================
+
+\newcommand{\applicationtitle}{
+    Application as Warehouse Assistant at River Tech
+}
+
+% =========================================================
+% SIGNATURE CONFIGURATION
+% =========================================================
+
+\newcommand{\signatureimage}{sample-sig-cropped.png}
+\newcommand{\signaturewidth}{3.5cm}
+
+% =========================================================
+% DOCUMENT
+% =========================================================
+
+\begin{document}
+
+% =========================================================
+% HEADER
+% =========================================================
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+
+    \vspace{0pt}
+
+    {\fontsize{21}{25}\selectfont
+    \bfseries\color{textcolor}
+    \sendername}
+
+    \vspace{2mm}
+
+    {\normalsize\color{secondary}
+    \senderrole}
+
+\end{minipage}%
+\begin{minipage}[t]{0.45\textwidth}
+
+    \vspace{2mm}
+
+    \raggedleft
+
+    {\small\color{secondary}
+
+        \senderaddress\\
+        \sendercity\\
+        \senderphone\\
+        \href{mailto:\senderemail}{\senderemail}
+
+        \vspace{7mm}
+
+        \letterdate
+    }
+
+\end{minipage}
+
+% =========================================================
+% RECIPIENT
+% =========================================================
+
+\vspace{19mm}
+
+{\normalsize\color{textcolor}
+
+\recipient{
+    River Tech\\
+    Hiring Manager\\
+    Main Street 127\\
+    87630 Waterfall
+}
+
+\recipientdetails
+
+}
+
+% =========================================================
+% APPLICATION TITLE
+% =========================================================
+
+\vspace{14mm}
+
+{\Large
+\bfseries
+\color{textcolor}
+\applicationtitle
+}
+
+% =========================================================
+% LETTER BODY
+% =========================================================
+
+\vspace{10mm}
+
+Dear Sir or Madam,
+
+\vspace{6mm}
+
+\setstretch{1.2}
+
+I am writing to express my interest in the Warehouse Assistant
+position at River Tech, a leading supplier of plumbing supplies.
+With previous experience in warehouse operations, I am confident
+in my ability to contribute effectively to your team's daily
+operations.
+
+\vspace{6mm}
+
+During my previous employment at Crane \& Jenkins, my
+responsibilities included receiving and dispatching products,
+preparing customer orders, sorting and organizing inventory,
+conducting stock checks, and maintaining workplace safety
+standards. These responsibilities strengthened my organizational
+skills, attention to detail, and ability to work efficiently
+within a warehouse environment.
+
+\vspace{6mm}
+
+I also place considerable importance on workplace safety and
+responsible working practices. This is a value I take seriously
+both professionally and personally, shaped in part by my family's
+experience with a warehouse-related accident.
+
+\vspace{6mm}
+
+I would welcome the opportunity to contribute my experience
+and dedication to River Tech. Thank you for your time and
+consideration. I look forward to the opportunity to discuss
+my application further.
+
+% =========================================================
+% SIGNATURE
+% =========================================================
+
+\vspace{11mm}
+
+Sincerely,
+
+\vspace{5mm}
+
+\includegraphics[
+    width=\signaturewidth
+]{\signatureimage}
+
+\vspace{2mm}
+
+{\normalsize
+\bfseries
+\color{textcolor}
+\sendername
+}
+
+\end{document}

@@ -1,0 +1,186 @@
+
+\documentclass[12pt,a4paper]{article}
+
+% =========================================================
+% PACKAGES
+% =========================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage[
+    a4paper,
+    top=25mm,
+    bottom=25mm,
+    left=25mm,
+    right=25mm
+]{geometry}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% =========================================================
+% DOCUMENT CONFIGURATION
+% =========================================================
+
+\definecolor{accent}{HTML}{263746}
+\definecolor{secondary}{HTML}{667788}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=accent,
+    linkcolor=accent,
+    pdfborder={0 0 0}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+% =========================================================
+% SENDER INFORMATION
+% =========================================================
+
+\newcommand{\sendername}{Ibrahim Otter}
+\newcommand{\senderaddress}{Estuary Drive 12}
+\newcommand{\sendercity}{22850 Riverside}
+\newcommand{\senderphone}{1 23 456 789}
+\newcommand{\senderemail}{please@otter.me}
+
+% =========================================================
+% RECIPIENT INFORMATION
+% =========================================================
+
+\newcommand{\recipient}[1]{%
+    \gdef\recipientdetails{#1}%
+}
+
+\newcommand{\subject}[1]{%
+    \gdef\letterSubject{#1}%
+}
+
+\newcommand{\recipientdetails}{}
+\newcommand{\letterSubject}{}
+
+% =========================================================
+% SIGNATURE CONFIGURATION
+% =========================================================
+
+% Signature image filename
+\newcommand{\signatureimage}{sample-sig-cropped.png}
+
+% Signature display width
+\newcommand{\signaturewidth}{3cm}
+
+% Image cropping dimensions
+% Order: LEFT BOTTOM RIGHT TOP
+% Values are in bp.
+
+\newcommand{\signatureleft}{10bp}
+\newcommand{\signaturebottom}{10bp}
+\newcommand{\signatureright}{10bp}
+\newcommand{\signaturetop}{10bp}
+
+% =========================================================
+% DOCUMENT
+% =========================================================
+
+\begin{document}
+
+\thispagestyle{empty}
+
+% =========================================================
+% SENDER INFORMATION
+% =========================================================
+
+\begin{flushright}
+
+    {\Large\bfseries\color{accent}\sendername}
+
+    \vspace{2mm}
+
+    {\small
+        \senderaddress\\
+        \sendercity\\
+        \senderphone\\
+        \href{mailto:\senderemail}{\senderemail}
+    }
+
+\end{flushright}
+
+\vspace{12mm}
+
+% =========================================================
+% RECIPIENT INFORMATION
+% =========================================================
+
+\recipient{
+    River Tech\\
+    Main Street 127\\
+    87630 Waterfall
+}
+
+\begin{flushleft}
+    \recipientdetails
+\end{flushleft}
+
+\vspace{10mm}
+
+% =========================================================
+% SUBJECT
+% =========================================================
+
+\subject{
+    Application as Warehouse Assistant at River Tech
+}
+
+{\large\bfseries\color{accent}\letterSubject}
+
+\vspace{8mm}
+
+% =========================================================
+% LETTER BODY
+% =========================================================
+
+\setstretch{1.15}
+
+Dear Sir or Madam,
+
+I want to introduce myself as an applicant for the Warehouse
+position at River Tech, the leading supplier of plumbing supplies.
+As an experienced warehouse worker, I am confident that River Tech
+is an excellent place for me to utilize my skills.
+
+During my previous role in a warehouse position at Crane \& Jenkins,
+my responsibilities included shipping and receiving products,
+preparing orders, sorting, placing, and organizing items, taking
+inventory, and upholding all safety standards. Safety has always
+been one of my biggest priorities in the workplace and my personal
+life, as my father was paralyzed in a warehouse accident when I was
+a child.
+
+I appreciate your consideration of me as a candidate for the
+Warehouse position at River Tech. I look forward to hearing more
+about the company and the expectations of the Warehouse position.
+
+Sincerely,
+
+% =========================================================
+% SIGNATURE IMAGE
+% =========================================================
+
+\vspace{12mm}
+
+\includegraphics[
+    width=\signaturewidth
+]{\signatureimage}
+
+\end{document}

@@ -1,8 +1,18 @@
-# LaTex Resume Editor
+# LaTex Resume and Cover Letter Editor
 
-## Usage
+Ensure MikTex installed (https://miktex.org/download), sometimes packages might be manually asked to be installed. Sample:
+![alt text](miscellaneous/image.png)
 
-Run in terminal:
+## Manual
+
+Crop sig:
+```bash
+cd supplements
+py crop_signature.py "signature.{ext}"
 ```
-py ui.py
+
+Generate PDFs:
+```bash
+pdflatex rs.tex
+pdflatex cl.tex
 ```
