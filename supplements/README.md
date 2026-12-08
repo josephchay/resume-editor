@@ -1,3 +1,5 @@
+Install pacakges in `requirements.txt` file
+
 # Usage
 
 1. Automatically generate output filename

@@ -1,6 +1,6 @@
 # LaTex Resume and Cover Letter Editor
 
-Ensure MikTex installed (https://miktex.org/download), sometimes packages might be manually asked to be installed. Sample:
+Ensure MikTex installed (https://miktex.org/download), packages might sometimes be manually asked to install. Sample ss:
 ![alt text](miscellaneous/image.png)
 
 ## Automatic
@@ -9,11 +9,15 @@ Editor and generator for @ https://github.com/josephchay/claude-spam-automation-
 
 ## Manual
 
+place sig pic file at root folder
+
 Crop sig:
 ```bash
 cd supplements
 py crop_signature.py "signature.{ext}"
 ```
+
+more info @ [supplements\README.md](supplements\README.md)
 
 Generate PDFs:
 ```bash
