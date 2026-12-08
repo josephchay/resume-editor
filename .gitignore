@@ -7,3 +7,4 @@ build/
 *.aux
 *.bbl
 *.blg
+*.out
