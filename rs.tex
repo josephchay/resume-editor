@@ -120,6 +120,23 @@
 \let\hrefWithoutArrow\href
 \renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
 
+% Keep entry text clear of the date column
+\usepackage{etoolbox}
+\newif\ifafterdate
+\AtBeginEnvironment{twocolentry}{\global\afterdatefalse}
+\AfterEndEnvironment{twocolentry}{\global\afterdatetrue}
+\renewenvironment{onecolentry}{%
+    \def\entryrightgap{0.2cm + 0.00001cm}%
+    \ifafterdate % an entry body, i.e. it follows a dated title
+        \global\afterdatefalse
+        \def\entryrightgap{4.2cm}% <- width kept free on the right
+        \raggedright
+    \fi
+    \begin{adjustwidth}{0.2cm + 0.00001cm}{\entryrightgap}%
+}{%
+    \end{adjustwidth}%
+}
+
 \begin{document}
     \newcommand{\AND}{\unskip
         \cleaders\copy\ANDbox\hskip\wd\ANDbox
